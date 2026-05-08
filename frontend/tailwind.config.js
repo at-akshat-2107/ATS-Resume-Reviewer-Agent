@@ -1,0 +1,75 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Fira Code', 'Consolas', 'monospace'],
+      },
+      colors: {
+        brand: {
+          50:  '#eef2ff',
+          100: '#e0e7ff',
+          200: '#c7d2fe',
+          300: '#a5b4fc',
+          400: '#818cf8',
+          500: '#6366f1',
+          600: '#4f46e5',
+          700: '#4338ca',
+          800: '#3730a3',
+          900: '#312e81',
+          950: '#1e1b4b',
+        },
+        violet: {
+          50:  '#f5f3ff',
+          100: '#ede9fe',
+          200: '#ddd6fe',
+          300: '#c4b5fd',
+          400: '#a78bfa',
+          500: '#8b5cf6',
+          600: '#7c3aed',
+        },
+        surface: {
+          0: '#ffffff',
+          1: '#f8fafc',
+          2: '#f1f5f9',
+          3: '#e2e8f0',
+        },
+      },
+      boxShadow: {
+        'card':         '0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04)',
+        'card-md':      '0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05)',
+        'card-lg':      '0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.04)',
+        'glow-brand':   '0 0 24px -4px rgb(99 102 241 / 0.4)',
+        'glow-emerald': '0 0 24px -4px rgb(16 185 129 / 0.4)',
+        'glow-red':     '0 0 24px -4px rgb(239 68 68 / 0.35)',
+        'inner-sm':     'inset 0 1px 2px 0 rgb(0 0 0 / 0.05)',
+      },
+      backgroundImage: {
+        'gradient-brand':   'linear-gradient(135deg, #6366f1, #8b5cf6)',
+        'gradient-emerald': 'linear-gradient(135deg, #10b981, #059669)',
+        'gradient-amber':   'linear-gradient(135deg, #f59e0b, #d97706)',
+        'gradient-red':     'linear-gradient(135deg, #ef4444, #dc2626)',
+        'gradient-radial':  'radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99,102,241,0.08), transparent)',
+        'gradient-mesh':    'radial-gradient(at 27% 37%, hsla(215,98%,61%,0.04) 0px, transparent 50%), radial-gradient(at 97% 21%, hsla(125,98%,72%,0.03) 0px, transparent 50%)',
+      },
+      animation: {
+        'fade-in':    'fadeIn 0.3s ease-out',
+        'slide-up':   'slideUp 0.35s cubic-bezier(0.16,1,0.3,1)',
+        'slide-in':   'slideIn 0.35s cubic-bezier(0.16,1,0.3,1)',
+        'scale-in':   'scaleIn 0.2s cubic-bezier(0.16,1,0.3,1)',
+        'spin-slow':  'spin 3s linear infinite',
+        'pulse-soft': 'pulseSoft 2.5s cubic-bezier(0.4,0,0.6,1) infinite',
+      },
+      keyframes: {
+        fadeIn:    { from: { opacity: '0' },                                  to: { opacity: '1' } },
+        slideUp:   { from: { transform: 'translateY(14px)', opacity: '0' },   to: { transform: 'translateY(0)', opacity: '1' } },
+        slideIn:   { from: { transform: 'translateX(-14px)', opacity: '0' },  to: { transform: 'translateX(0)', opacity: '1' } },
+        scaleIn:   { from: { transform: 'scale(0.94)', opacity: '0' },        to: { transform: 'scale(1)', opacity: '1' } },
+        pulseSoft: { '0%, 100%': { opacity: '1' },                            '50%': { opacity: '0.55' } },
+      },
+    },
+  },
+  plugins: [],
+}

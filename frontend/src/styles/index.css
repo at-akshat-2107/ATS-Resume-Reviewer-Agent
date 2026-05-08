@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-surface-1 text-slate-900 antialiased font-sans text-sm;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99,102,241,0.07), transparent),
+      radial-gradient(at 90% 80%, rgba(139,92,246,0.04) 0px, transparent 50%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* ── Buttons ──────────────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-brand-600 hover:bg-brand-500 active:bg-brand-700
+           text-white font-semibold text-sm
+           py-2.5 px-5 rounded-xl
+           shadow-sm hover:shadow-glow-brand
+           transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-white hover:bg-slate-50 active:bg-slate-100
+           text-slate-700 font-medium text-sm
+           py-2.5 px-5 rounded-xl
+           border border-slate-200/80 hover:border-slate-300
+           shadow-card hover:shadow-card-md
+           transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5
+           text-slate-500 hover:text-slate-800
+           font-medium text-xs
+           py-1.5 px-3 rounded-lg
+           border border-slate-200 hover:border-slate-300
+           bg-white transition-colors duration-150;
+  }
+
+  /* ── Cards ────────────────────────────────────────────────────────────── */
+  .card {
+    @apply bg-white rounded-2xl border border-slate-200/80 shadow-card p-6;
+  }
+  .card-elevated {
+    @apply bg-white rounded-2xl border border-slate-200/60 shadow-card-md p-6;
+  }
+  .card-glass {
+    @apply bg-white/70 backdrop-blur-xl rounded-2xl border border-white/60 shadow-card p-6;
+  }
+
+  /* ── Badges ───────────────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium;
+  }
+  .badge-high   { @apply badge bg-red-50   text-red-700   ring-1 ring-inset ring-red-200; }
+  .badge-medium { @apply badge bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200; }
+  .badge-low    { @apply badge bg-sky-50   text-sky-700   ring-1 ring-inset ring-sky-200; }
+
+  /* ── Section label ────────────────────────────────────────────────────── */
+  .section-label {
+    @apply text-[10px] font-bold text-slate-400 uppercase tracking-[0.1em];
+  }
+
+  /* ── Input ────────────────────────────────────────────────────────────── */
+  .input {
+    @apply w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm
+           text-slate-900 placeholder-slate-300 bg-white
+           focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-400
+           shadow-inner-sm transition-all duration-150;
+  }
+
+  /* ── Gradient text ────────────────────────────────────────────────────── */
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-600 via-brand-500 to-violet-500 bg-clip-text text-transparent;
+  }
+
+  /* ── AI pill tag ──────────────────────────────────────────────────────── */
+  .ai-tag {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full
+           bg-gradient-to-r from-brand-50 to-violet-50
+           border border-brand-200/60
+           text-[11px] font-semibold text-brand-600 tracking-wide;
+  }
+
+  /* ── Module chip ──────────────────────────────────────────────────────── */
+  .module-chip {
+    @apply px-2 py-0.5 bg-slate-100 text-slate-500 rounded-md text-[10px] font-mono font-semibold;
+  }
+
+  /* ── Divider ──────────────────────────────────────────────────────────── */
+  .divider {
+    @apply border-t border-slate-100;
+  }
+}
+
+/* ── Custom scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 5px; height: 5px; }
+::-webkit-scrollbar-track    { background: transparent; }
+::-webkit-scrollbar-thumb    { @apply bg-slate-200 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-slate-300; }
+
+/* ── SVG ring animation ───────────────────────────────────────────────────── */
+@keyframes ring-fill {
+  from { stroke-dashoffset: 440; }
+  to   { stroke-dashoffset: var(--target-offset); }
+}
+.animate-ring { animation: ring-fill 1.4s cubic-bezier(0.4,0,0.2,1) forwards; }

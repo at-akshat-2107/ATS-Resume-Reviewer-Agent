@@ -1,0 +1,61 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ATS Resume Agent — full-stack compose
+#
+# Services:
+#   backend   — FastAPI + 5-agent pipeline (port 8000)
+#   frontend  — React SPA served by nginx (port 3000)
+#
+# Usage:
+#   docker compose up --build          # start everything
+#   docker compose up --build backend  # backend only
+#   docker compose logs -f backend     # tail logs
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  backend:
+    build:
+      context:    ./backend
+      dockerfile: Dockerfile
+      target:     runtime
+    container_name: ats_backend
+    restart: unless-stopped
+    env_file: ./backend/.env       # GROQ_API_KEY and other secrets
+    environment:
+      ENVIRONMENT:   production
+      API_HOST:      "0.0.0.0"
+      API_PORT:      "8000"
+      DATABASE_URL:  "sqlite:///./data/ats_resume.db"
+      UPLOAD_DIR:    "/app/uploads"
+      CORS_ORIGINS:  "http://localhost:3000,http://frontend"
+    volumes:
+      - backend_data:/app/data       # SQLite db survives restarts
+      - backend_uploads:/app/uploads # temp PDFs (short-lived)
+      - backend_logs:/app/logs
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test:     ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout:  10s
+      retries:  3
+      start_period: 15s
+
+  frontend:
+    build:
+      context:    ./frontend
+      dockerfile: Dockerfile
+    container_name: ats_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  backend_data:
+  backend_uploads:
+  backend_logs:
